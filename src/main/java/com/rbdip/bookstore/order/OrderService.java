@@ -66,7 +66,7 @@ public class OrderService {
         for (int i = 0; i < products.size(); i++) {
             Product product = products.get(i);
             int quantity = lineItems.get(i).quantity();
-            orderItemRepository.save(new OrderItem(order.getId(), product, quantity));
+            orderItemRepository.save(new OrderItem(order, product, quantity));
         }
 
         orderNotifier.sendConfirmationEmail(request.customerFullName(), order.getId(), total);
